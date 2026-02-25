@@ -1,48 +1,36 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
-import tutor1 from "../../../public/images/tutor1.png";
-import tutor2 from "../../../public/images/tutor2.png";
+import client1 from "../../../public/images/cliente1.png";
 import Image from "next/image";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Scissors,
-  Syringe,
-  CarTaxiFront,
-  Hotel,
-  Clock,
-  MessageCircle,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const testimonials = [
   {
     content:
-      "Desde que comecei a levar a Luna para banho e tosa aqui, ela nunca esteve tão feliz! O atendimento é impecável, os profissionais são super cuidadosos e sempre deixam minha peluda linda e cheirosa. Recomendo de olhos fechados!",
-    author: "Mariana Souza",
-    role: "Tutora da Luna (Golden Retriever)",
-    image: tutor2,
+      "Fiquei impressionado com o resultado do polimento e da vitrificação. Meu carro parecia ter acabado de sair da concessionária. Atendimento impecável, atenção aos detalhes e entrega dentro do prazo. Recomendo sem pensar duas vezes!",
+    author: "Lucas Andrade",
+    role: "Cliente — Audi A3",
+    image: client1,
   },
   {
     content:
-      "O serviço de hotel para pets foi uma experiência incrível! Precisei viajar e fiquei tranquilo sabendo que o Thor estava sendo bem cuidado. Recebi fotos e atualizações diárias, e ele voltou para casa super feliz! Sem dúvida, o melhor petshop da região.",
-    author: "Rafael",
-    role: "Tutor do Thor (Bulldog Francês)",
-    image: tutor1,
+      "A higienização interna superou minhas expectativas. O carro estava com cheiro de novo, bancos limpos e acabamento perfeito. Dá pra ver que trabalham com muito profissionalismo.",
+    author: "Marcio Costa",
+    role: "Cliente — Jeep Compass",
+    image: client1,
   },
   {
     content:
-      "Meus gatos nunca gostaram de sair de casa, mas o atendimento nesse petshop fez toda a diferença. A equipe é muito paciente e cuidadosa, e o serviço de banho especializado para felinos foi maravilhoso! Agora sei onde confiar o cuidado deles.",
-    author: "Camila fernandes",
-    role: "Tutora da Mel e do Max",
-    image: tutor2,
+      "Já fiz lavagem premium, polimento e vitrificação. Em todos os serviços fui extremamente bem atendido. Hoje só confio meu carro a essa equipe. Qualidade absurda!",
+    author: "Rafael Oliveira",
+    role: "Cliente — BMW 320i",
+    image: client1,
   },
 ];
 
 export function Testimonials() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: true,
-  });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
 
   function scrollPrev() {
     emblaApi?.scrollPrev();
@@ -53,15 +41,18 @@ export function Testimonials() {
   }
 
   return (
-    <section className="bg-[#FFD449] py-16">
+    <section className="bg-[#F4F4F5] py-20">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-12">Depoimentos</h2>
+        <h2 className="text-4xl font-bold text-center mb-12 text-[#0F172A]">
+          O que nossos clientes dizem
+        </h2>
+
         <div className="max-w-4xl mx-auto relative">
           <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex">
               {testimonials.map((item, index) => (
                 <div key={index} className="flex-[0_0_100%] min-w-0 px-3">
-                  <article className="bg-[#1e293b] text-white rounded-2xl p-6 space-y-4 h-full flex flex-col">
+                  <article className="bg-white rounded-2xl p-8 space-y-6 h-full flex flex-col shadow-xl">
                     <div className="flex flex-col items-center text-center space-y-4">
                       <div className="relative w-24 h-24">
                         <Image
@@ -72,14 +63,16 @@ export function Testimonials() {
                           className="object-cover rounded-full"
                         />
                       </div>
-                      <p className="text-gray-300 select-none">
-                        {item.content}
+
+                      <p className="text-gray-600 leading-relaxed select-none">
+                        “{item.content}”
                       </p>
+
                       <div>
-                        <p className="text-white font-bold select-none">
+                        <p className="text-[#0F172A] font-bold select-none">
                           {item.author}
                         </p>
-                        <p className="text-gray-400">{item.role}</p>
+                        <p className="text-gray-500 text-sm">{item.role}</p>
                       </div>
                     </div>
                   </article>
@@ -87,18 +80,21 @@ export function Testimonials() {
               ))}
             </div>
           </div>
+
           <button
             onClick={scrollPrev}
-            className=" bg-white flex items-center justify-center rounded-full shadow-lg w-10 h-10 absolute top-1/2 left-1 -translate-y-1/2 -translate-x-1/2 z-10  "
+            className="bg-white/90 backdrop-blur flex items-center justify-center rounded-full shadow-lg w-10 h-10 absolute top-1/2 left-1 -translate-y-1/2 -translate-x-1/2 z-10 hover:scale-110 transition-transform"
+            aria-label="Anterior"
           >
-            <ChevronLeft className="w-6 h-6 text-gray-600" />
+            <ChevronLeft className="w-6 h-6 text-gray-700" />
           </button>
 
           <button
             onClick={scrollNext}
-            className=" bg-white flex items-center justify-center rounded-full shadow-lg w-10 h-10 absolute top-1/2 right-1 -translate-y-1/2 translate-x-1/2 z-10  "
+            className="bg-white/90 backdrop-blur flex items-center justify-center rounded-full shadow-lg w-10 h-10 absolute top-1/2 right-1 -translate-y-1/2 translate-x-1/2 z-10 hover:scale-110 transition-transform"
+            aria-label="Próximo"
           >
-            <ChevronRight className="w-6 h-6 text-gray-600" />
+            <ChevronRight className="w-6 h-6 text-gray-700" />
           </button>
         </div>
       </div>

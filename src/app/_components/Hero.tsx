@@ -1,61 +1,74 @@
-import dogImg from "../../../public/images/hero-dog.webp";
 import Image from "next/image";
 import { MessageCircle } from "lucide-react";
 
+import carImg from "../../../public/images/hero-car.png";
+
 export function Hero() {
   return (
-    <section className="bg-[#E84C3D] text-white relative overflow-hidden">
-      <div>
+    <section className="relative overflow-hidden bg-[#0F172A] text-white">
+      {/* Background mobile */}
+      <div className="absolute inset-0 lg:hidden">
         <Image
-          src={dogImg}
-          alt="Imagem de um cachorro feliz"
+          src={carImg}
+          alt="Carro com estética automotiva premium"
           fill
-          sizes="100vw"
-          quality={100}
           priority
-          className="object-cover opacity-60 lg:hidden"
+          sizes="100vw"
+          quality={90}
+          className="object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-black opacity-50 md:hidden"></div>
+        <div className="absolute inset-0 bg-black/50" />
       </div>
 
-      <div className="container mx-auto pt-16 pb-16 md:pb-0 px-4 relative">
-        <article className="grid grid-cols-1 lg:grid-cols-2 gap-8 ">
-          <div className="space-y-6">
+      <div className="container mx-auto px-4 pt-16 pb-16 md:pb-0 relative z-10">
+        <article className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          {/* Conteúdo */}
+          <div className="space-y-6 max-w-xl">
             <h1
-              className="text-3xl md:text-4xl lg:text-5xl font-bold leading-10"
+              className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight"
               data-aos="fade-down"
             >
-              Seu pet merece cuidado, carinho e atenção especial
+              Seu carro com aparência de novo, todos os dias
             </h1>
-            <p className="lg:text-lg" data-aos="fade-right">
-              Na PetDev, entendemos que seu pet é mais do que um animal de
-              estimação - é um membro da família.
-            </p>
-            <a
-              target="_blank"
-              href="#"
-              className="bg-green-500 px-5 py-2 rounded-md font-semibold flex items-center justify-center w-fit hover:scale-110 transition-transform duration-300"
+
+            <p
+              className="text-base md:text-lg text-gray-200"
+              data-aos="fade-right"
             >
-              <MessageCircle className="w-5 h-5 mr-2" />
-              Contato via WhatsApp
+              Estética automotiva premium com serviços de lavagem detalhada,
+              polimento técnico, higienização interna e vitrificação cerâmica
+              para proteger, valorizar e transformar seu veículo.
+            </p>
+
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Agendar atendimento pelo WhatsApp"
+              className="inline-flex items-center justify-center gap-2 bg-green-500 px-6 py-3 rounded-md font-semibold shadow-lg hover:scale-105 hover:bg-green-600 transition-all duration-300"
+            >
+              <MessageCircle className="w-5 h-5" />
+              Agendar pelo WhatsApp
             </a>
-            <div className="mt-8">
-              <p className="text-sm mb-4">
-                <b className="bg-black text-white px-2 py-1 rounded-md">5%</b>
-                de desconto para novos clientes!
-              </p>
-            </div>
+
+            <p className="text-sm text-gray-300">
+              <span className="inline-block bg-black/60 text-white px-2 py-1 rounded-md font-semibold mr-1">
+                10%
+              </span>
+              de desconto na primeira visita
+            </p>
           </div>
 
-          <div className="hidden md:block h-full relative">
+          {/* Imagem desktop */}
+          <div className="hidden lg:block relative h-[420px]">
             <Image
-              src={dogImg}
-              alt="Imagem de um cachorro feliz"
-              className="object-contain"
+              src={carImg}
+              alt="Detalhamento automotivo profissional"
               fill
-              sizes="(max-width: 768px) 0vw, 50vw"
-              quality={100}
               priority
+              sizes="50vw"
+              quality={95}
+              className="object-contain"
             />
           </div>
         </article>

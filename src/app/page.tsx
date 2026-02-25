@@ -1,4 +1,5 @@
 import { About } from "./_components/About";
+import { FinalCTA } from "./_components/FinalCTA";
 import { Footer } from "./_components/Footer";
 import { Hero } from "./_components/Hero";
 import { Service } from "./_components/Service";
@@ -11,6 +12,7 @@ export default function Home() {
       <About />
       <Service />
       <Testimonials />
+      <FinalCTA />
       <Footer />
     </main>
   );
